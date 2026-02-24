@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio — Benjamin Coudrais</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --yellow:#F5C800;
+    --yellow-dim:#c9a500;
+    --black:#0A0A0A;
+    --dark:#111111;
+    --card:#161616;
+    --border:#222222;
+    --text:#E8E8E8;
+    --muted:#666;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background:var(--black);
+    color:var(--text);
+    font-family:'Syne',sans-serif;
+    overflow-x:hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:999;
+    opacity:0.4;
+  }
+
+  /* HEADER */
+  header{
+    padding:3rem 4rem 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    max-width:1200px;
+    margin:0 auto;
+    animation:fadeUp 0.6s ease both;
+  }
+
+  .logo{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.1rem;
+    letter-spacing:0.15em;
+    color:var(--yellow);
+  }
+  .logo span{ color:var(--muted); }
+
+  .badge{
+    font-family:'DM Mono',monospace;
+    font-size:0.7rem;
+    color:var(--muted);
+    border:1px solid var(--border);
+    padding:0.4rem 0.9rem;
+    border-radius:100px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+
+  /* HERO */
+  .hero{
+    max-width:1200px;
+    margin:0 auto;
+    padding:5rem 4rem 3rem;
+    animation:fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    font-family:'DM Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--yellow);
+    margin-bottom:1.5rem;
+  }
+
+  .hero-tag::before{
+    content:'';
+    display:block;
+    width:20px;
+    height:1px;
+    background:var(--yellow);
+  }
+
+  h1{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(4rem,9vw,8rem);
+    line-height:0.95;
+    letter-spacing:0.02em;
+    color:#fff;
+    margin-bottom:2rem;
+  }
+
+  h1 em{
+    font-style:normal;
+    color:var(--yellow);
+  }
+
+  .hero-sub{
+    max-width:520px;
+    font-size:1rem;
+    line-height:1.7;
+    color:#999;
+    font-weight:400;
+  }
+
+  /* DIVIDER */
+  .divider{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 4rem;
+    border-top:1px solid var(--border);
+  }
+
+  /* SECTION LABEL */
+  .section-label{
+    font-family:'DM Mono',monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    color:var(--muted);
+    margin-bottom:2.5rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+
+  .section-label::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--border);
+  }
+
+  /* SERVICES GRID */
+  .services{
+    max-width:1200px;
+    margin:0 auto;
+    padding:4rem 4rem;
+    animation:fadeUp 0.7s 0.2s ease both;
+  }
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+  }
+
+  .service-item{
+    background:var(--dark);
+    padding:2rem 1.8rem;
+    transition:background 0.2s;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .service-item::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:3px;
+    height:0;
+    background:var(--yellow);
+    transition:height 0.3s ease;
+  }
+
+  .service-item:hover::before{ height:100%; }
+  .service-item:hover{ background:#141414; }
+
+  .service-num{
+    font-family:'DM Mono',monospace;
+    font-size:0.65rem;
+    color:var(--yellow);
+    letter-spacing:0.1em;
+    margin-bottom:1rem;
+    opacity:0.7;
+  }
+
+  .service-name{
+    font-size:1rem;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:0.5rem;
+    line-height:1.3;
+  }
+
+  .service-desc{
+    font-size:0.78rem;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  /* STATS */
+  .stats{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 4rem 4rem;
+    animation:fadeUp 0.7s 0.3s ease both;
+  }
+
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1.5rem;
+  }
+
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:2rem 2rem 1.8rem;
+    position:relative;
+    overflow:hidden;
+    transition:border-color 0.25s, transform 0.25s;
+  }
+
+  .stat-card:hover{
+    border-color:var(--yellow);
+    transform:translateY(-3px);
+  }
+
+  .stat-card::after{
+    content:'';
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:2px;
+    background:var(--yellow);
+    transform:scaleX(0);
+    transition:transform 0.3s ease;
+    transform-origin:left;
+  }
+
+  .stat-card:hover::after{ transform:scaleX(1); }
+
+  .stat-num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:3.5rem;
+    line-height:1;
+    color:var(--yellow);
+    margin-bottom:0.4rem;
+    letter-spacing:0.02em;
+  }
+
+  .stat-label{
+    font-size:0.82rem;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:0.3rem;
+  }
+
+  .stat-sub{
+    font-family:'DM Mono',monospace;
+    font-size:0.65rem;
+    color:var(--muted);
+    line-height:1.4;
+  }
+
+  /* PARTNERSHIP / VISION */
+  .partnership{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 4rem 4rem;
+    animation:fadeUp 0.7s 0.33s ease both;
+  }
+
+  .partnership-card{
+    background:var(--dark);
+    border:1px solid var(--border);
+    padding:2rem;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .partnership-card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:3px;
+    height:100%;
+    background:var(--yellow);
+    opacity:0.8;
+  }
+
+  .partnership-title{
+    font-size:1.05rem;
+    font-weight:800;
+    color:#fff;
+    margin-bottom:0.8rem;
+  }
+
+  .partnership-text{
+    color:#a6a6a6;
+    line-height:1.75;
+    font-size:0.92rem;
+    max-width:900px;
+  }
+
+  .partnership-points{
+    margin-top:1.2rem;
+    display:grid;
+    gap:0.6rem;
+    max-width:900px;
+  }
+
+  .point{
+    display:flex;
+    gap:0.75rem;
+    align-items:flex-start;
+    color:#b5b5b5;
+    font-size:0.9rem;
+    line-height:1.6;
+  }
+
+  .point b{ color:#fff; font-weight:700; }
+
+  .dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--yellow);
+    margin-top:0.55rem;
+    flex:0 0 auto;
+  }
+
+  /* TUNNELS */
+  .tunnels{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 4rem 4rem;
+    animation:fadeUp 0.7s 0.35s ease both;
+  }
+
+  .tunnel-list{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+  }
+
+  .tunnel-item{
+    background:var(--dark);
+    padding:1.4rem 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:2rem;
+    transition:background 0.2s;
+    text-decoration:none;
+    color:inherit;
+  }
+
+  .tunnel-item:hover{ background:#161616; }
+
+  .tunnel-info{ display:flex; align-items:center; gap:1.5rem; }
+
+  .tunnel-index{
+    font-family:'DM Mono',monospace;
+    font-size:0.65rem;
+    color:var(--muted);
+    width:2ch;
+  }
+
+  .tunnel-name{
+    font-size:0.9rem;
+    font-weight:600;
+    color:#ddd;
+  }
+
+  .tunnel-url{
+    font-family:'DM Mono',monospace;
+    font-size:0.68rem;
+    color:var(--yellow);
+    opacity:0.7;
+  }
+
+  .tunnel-arrow{
+    color:var(--yellow);
+    font-size:1rem;
+    opacity:0.5;
+    transition:opacity 0.2s, transform 0.2s;
+  }
+
+  .tunnel-item:hover .tunnel-arrow{ opacity:1; transform:translateX(4px); }
+
+  .tunnel-note{
+    margin-top:1.5rem;
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:1.3rem 1.5rem;
+    color:#a8a8a8;
+    line-height:1.7;
+    font-size:0.92rem;
+  }
+
+  .tunnel-note b{ color:#fff; }
+
+  /* PROOFS */
+  .proofs{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 4rem 4rem;
+    animation:fadeUp 0.7s 0.38s ease both;
+  }
+
+  .proof-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.2rem;
+  }
+
+  .proof-card{
+    background:var(--dark);
+    border:1px solid var(--border);
+    overflow:hidden;
+    transition:transform 0.25s, border-color 0.25s;
+  }
+
+  .proof-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--yellow);
+  }
+
+  /* IMPORTANT: no crop for dashboard screenshots */
+  .proof-img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    display:block;
+    background:#0f0f0f;
+    padding:10px;
+  }
+
+  .proof-body{
+    padding:1rem 1.1rem 1.1rem;
+  }
+
+  .proof-title{
+    font-size:0.85rem;
+    font-weight:800;
+    color:#fff;
+    margin-bottom:0.25rem;
+  }
+
+  .proof-sub{
+    font-family:'DM Mono',monospace;
+    font-size:0.65rem;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  /* FOOTER */
+  footer{
+    max-width:1200px;
+    margin:0 auto;
+    padding:3rem 4rem;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    animation:fadeUp 0.7s 0.4s ease both;
+  }
+
+  .footer-name{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.4rem;
+    color:var(--yellow);
+    letter-spacing:0.1em;
+  }
+
+  .footer-note{
+    font-family:'DM Mono',monospace;
+    font-size:0.65rem;
+    color:var(--muted);
+    text-align:right;
+    line-height:1.6;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(20px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:768px){
+    header,.hero,.services,.stats,.partnership,.tunnels,.proofs,.divider,footer{
+      padding-left:1.5rem;
+      padding-right:1.5rem;
+    }
+    h1{ font-size:3.5rem; }
+    footer{ flex-direction:column; gap:1rem; align-items:flex-start; }
+    .footer-note{ text-align:left; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ASCENDY<span>.IO</span></div>
+  <div class="badge">Portfolio 2025–2026</div>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">Benjamin Coudrais — Growth & Monétisation</div>
+  <h1>Ce que<br>je sais<br><em>faire.</em></h1>
+  <p class="hero-sub">Tunnels de vente, emailing, setting, closing et pub — voici une sélection de mes résultats concrets pour des créateurs de contenu et infopreneurs.</p>
+</section>
+
+<div class="divider"></div>
+
+<section class="services">
+  <div class="section-label">Services</div>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-name">Tunnel de vente</div>
+      <div class="service-desc">Conception & optimisation de funnels complets pour infoproduits</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-name">Emailing</div>
+      <div class="service-desc">Séquences de lancement — jusqu'à 1 000 € / weekend</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-name">Setting</div>
+      <div class="service-desc">Qualification & prise de RDV — 81 appels en 90 jours</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-name">Closing</div>
+      <div class="service-desc">Conversion téléphonique de prospects qualifiés</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-name">Publicité</div>
+      <div class="service-desc">Campagnes paid (accompagné par mentor — en cours de déploiement)</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-name">Automatisations</div>
+      <div class="service-desc">Mise en place de workflows automatisés pour gagner du temps et scaler sans effort</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="stats">
+  <div class="section-label" style="margin-top:2.5rem">Résultats clés</div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">1 000€</div>
+      <div class="stat-label">En 1 weekend</div>
+      <div class="stat-sub">Panier moyen 21,40 € — petit produit<br>15–16 nov. 2025</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">3 065€</div>
+      <div class="stat-label">En 1 mois</div>
+      <div class="stat-sub">Panier moyen 21,74 € — petit produit</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">10 469€</div>
+      <div class="stat-label">Total tunnel</div>
+      <div class="stat-sub">Panier moyen 23,21 €<br>Sur un des tunnels d’un client</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">81</div>
+      <div class="stat-label">Appels réservés</div>
+      <div class="stat-sub">En 90 jours pour un client<br>(contre 0 avant)</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">46 623</div>
+      <div class="stat-label">Emails envoyés</div>
+      <div class="stat-sub">Taux d’ouverture moyen<br>46,5 %</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-num">5 000+</div>
+      <div class="stat-label">Abonnés newsletter</div>
+      <div class="stat-sub">Newsletter créée & croissance continue<br>Traction organique</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="partnership">
+  <div class="section-label" style="margin-top:2.5rem">Vision du partenariat</div>
+
+  <div class="partnership-card">
+    <div class="partnership-title">Je travaille en partenariat long terme — pas en “presta rapide”.</div>
+    <div class="partnership-text">
+      Mon objectif, c’est d’être le bras droit business des créateurs avec qui je m’entends vraiment bien : structurer, optimiser, et faire grandir la monétisation sans que tu aies à porter tout le poids technique et stratégique.
+      <br><br>
+      Concrètement : je construis les systèmes (tunnel, emails, process, suivi), et on avance avec une relation claire, saine, et orientée résultats.
+    </div>
+
+    <div class="partnership-points">
+      <div class="point"><span class="dot"></span><span><b>Relation :</b> communication simple, directe, et transparente.</span></div>
+      <div class="point"><span class="dot"></span><span><b>Ownership :</b> je ne “livre” pas — j’améliore, j’itère, je scale avec toi.</span></div>
+      <div class="point"><span class="dot"></span><span><b>Long terme :</b> on construit un actif (liste email + funnel) qui performe dans la durée.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="tunnels">
+  <div class="section-label" style="margin-top:2.5rem">Tunnels réalisés</div>
+
+  <div class="tunnel-list">
+    <a class="tunnel-item" href="https://www.hugodesserts.com/ebook" target="_blank" rel="noopener">
+      <div class="tunnel-info">
+        <div class="tunnel-index">01</div>
+        <div>
+          <div class="tunnel-name">Hugo Desserts — Ebook</div>
+          <div class="tunnel-url">hugodesserts.com/ebook</div>
+        </div>
+      </div>
+      <div class="tunnel-arrow">↗</div>
+    </a>
+
+    <a class="tunnel-item" href="https://www.spanuconsulting.com/guide-gratuit" target="_blank" rel="noopener">
+      <div class="tunnel-info">
+        <div class="tunnel-index">02</div>
+        <div>
+          <div class="tunnel-name">Spanu Consulting — Guide gratuit</div>
+          <div class="tunnel-url">spanuconsulting.com/guide-gratuit</div>
+        </div>
+      </div>
+      <div class="tunnel-arrow">↗</div>
+    </a>
+  </div>
+
+  <div class="tunnel-note">
+    <b>Note :</b> j’ai réalisé d’autres tunnels et systèmes pour des clients, mais je ne peux pas afficher leurs liens ici (je ne travaille plus avec eux).
+    J’ai fait l’erreur de ne pas sécuriser la relation long terme à l’époque — et aujourd’hui, je privilégie justement des partenariats durables.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="proofs">
+  <div class="section-label" style="margin-top:2.5rem">Preuves</div>
+
+  <div class="proof-grid">
+    <div class="proof-card">
+      <img class="proof-img" src="assets/resultats-emailing.png" alt="Résultats emailing">
+      <div class="proof-body">
+        <div class="proof-title">Emailing — 46 623 emails</div>
+        <div class="proof-sub">Taux d’ouverture moyen : 46,5%</div>
+      </div>
+    </div>
+
+    <div class="proof-card">
+      <img class="proof-img" src="assets/abonnes-newsletter.png" alt="Abonnés newsletter">
+      <div class="proof-body">
+        <div class="proof-title">Newsletter — 5 556 abonnés</div>
+        <div class="proof-sub">Liste créée & croissance continue</div>
+      </div>
+    </div>
+
+    <div class="proof-card">
+      <img class="proof-img" src="assets/mois-3000.png" alt="Mois à 3000 euros">
+      <div class="proof-body">
+        <div class="proof-title">Ventes — 3 065,42€ sur 1 mois</div>
+        <div class="proof-sub">Panier moyen : 21,74€</div>
+      </div>
+    </div>
+
+    <div class="proof-card">
+      <img class="proof-img" src="assets/preuve-lancement.png" alt="Preuve lancement ebook">
+      <div class="proof-body">
+        <div class="proof-title">Lancement — 1 006,07€ en 1 weekend</div>
+        <div class="proof-sub">Panier moyen : 21,40€</div>
+      </div>
+    </div>
+
+    <div class="proof-card">
+      <img class="proof-img" src="assets/preuve-ventes.png" alt="Preuve ventes tunnel">
+      <div class="proof-body">
+        <div class="proof-title">Total tunnel — 10 469,27€</div>
+        <div class="proof-sub">Panier moyen : 23,21€</div>
+      </div>
+    </div>
+
+    <div class="proof-card">
+      <img class="proof-img" src="assets/preuve-appels.png" alt="Preuve appels réservés">
+      <div class="proof-body">
+        <div class="proof-title">Setting — 81 appels réservés</div>
+        <div class="proof-sub">En 90 jours (contre 0 avant)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-name">Benjamin Coudrais</div>
+    <div style="font-size:0.75rem; color: var(--muted); margin-top:0.3rem;">Founder @ Ascendy.io</div>
+  </div>
+
+  <div class="footer-note">
+    En mission pour t'aider à dépasser<br>les 5–10k€/mois avec ton infoproduit.
+  </div>
+</footer>
+
+</body>
+</html>
